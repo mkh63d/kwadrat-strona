@@ -5,263 +5,281 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kwadrat Kreatywny · Buduj startup z ludźmi</title>
 <meta name="description" content="Pierwsza w Łodzi społeczność dla młodych ludzi i studentów, którzy chcą tworzyć startupy. Co miesiąc panel z praktykami, mentoring i networking.">
-<meta name="theme-color" content="#070a1c">
+<meta name="theme-color" content="#101014">
 <meta property="og:title" content="Kwadrat Kreatywny · Buduj startup z ludźmi">
 <meta property="og:description" content="Społeczność startupowa w Łodzi: panele z praktykami, mentoring 1:1 i ludzie, z którymi zbudujesz zespół.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/sygnet.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--edge:clamp(16px,4vw,72px);--skew:skewX(-14.84deg)} /* kąt sygnetu */
 [hidden]{display:none !important}
-body{margin:0;background:#070a1c;color:#f5f7ff;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-a{color:#00e7fd}a:hover{color:#7ff4ff}
-a:focus-visible{outline:3px solid #00e7fd;outline-offset:3px;border-radius:6px}
-.on-cyan a:focus-visible{outline-color:#000000}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#101014;color:#fff;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#fff}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.press:focus-visible{border-radius:999px}
+.on-cyan a:focus-visible{outline-color:#101014}
 
-/* reakcja na naciśnięcie: natychmiast, na pointer-down */
 .press{transition:transform 120ms cubic-bezier(.2,.8,.2,1),background-color 160ms ease,color 160ms ease,border-color 160ms ease}
 .press:active{transform:scale(.97);transition-duration:60ms}
-.btn-cyan:hover{background:#7ff4ff !important;color:#000000 !important}
-.btn-dark:hover{background:#151a3a !important;color:#00e7fd !important}
-.btn-glass:hover{background:rgba(255,255,255,.14) !important;color:#ffffff !important}
+.btn-cyan:hover{background:#7ff4ff !important}
+.btn-dark:hover{background:#34363F !important}
+.btn-glass:hover{background:#4B4D59 !important}
 .nav-link{transition:color 160ms ease}
-.nav-link:hover,.foot-link:hover{color:#00e7fd !important}
-.hero-link:hover{text-decoration-thickness:3px !important}
-.tile{transition:border-color 200ms ease,background-color 200ms ease}
-.tile:hover{border-color:rgba(255,255,255,.18) !important}
-.venue{color:inherit;text-decoration:underline;text-decoration-color:rgba(169,179,214,.45);text-underline-offset:3px;transition:color 160ms ease}
-.venue:hover{color:#00e7fd}
+.nav-link:hover{color:#fff !important}
+.foot-link{line-height:1.4}
+.foot-link:hover{text-decoration:underline !important;text-underline-offset:4px}
+.tile{transition:background-color 200ms ease}
+@media (hover:hover){.tile:hover,.row:hover{background:#282A33 !important}}
+.venue{color:inherit;text-decoration:underline;text-decoration-color:#858896;text-underline-offset:3px;transition:color 160ms ease}
+.venue:hover{color:#fff}
+.on-cyan .venue{color:inherit;text-decoration-color:#101014}
 .partner{transition:opacity 160ms ease}
 .partner:hover{opacity:.7}
 
-/* licznik: cyfry toczą się jak w liczniku mechanicznym */
+.nav-links a{white-space:nowrap;line-height:1.4}
+@media (max-width:760px){.nav-links{display:none !important}}
+@media (min-width:761px) and (max-width:900px){.nav-links{gap:20px !important;font-size:16px !important}.kk-nav > div > div{gap:24px !important}}
+@media (max-width:359px){.kk-nav > div{gap:12px !important}.kk-nav .press{padding:0 16px !important}}
+
+.hero{overflow:hidden;padding:clamp(8px,1vw,16px) 0 clamp(32px,4vw,64px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(68px,min(15vw,16vh),330px);line-height:1;letter-spacing:-.055em}
+.hero h1 span{position:relative;isolation:isolate;display:block;width:var(--w);box-sizing:border-box;padding:0 .3em .1em var(--edge);white-space:nowrap}
+.hero h1 span::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -30vw;background:var(--b);transform:var(--skew);transform-origin:100% 100%;border-radius:0 .07em .07em 0}
+.p1{--w:46%;--b:#00e7fd;color:#101014}
+.p2{--w:66%;--b:#fff;color:#101014}
+.p3{--w:86%;--b:#34363F;color:#fff}
+.un{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 6vw;padding:clamp(28px,3.4vw,56px) var(--edge) 0}
+.un>div{display:flex;flex-direction:column;gap:20px}
+.kick{margin:0;font-weight:700;font-size:clamp(16px,1.15vw,21px)}
+.lead{margin:0;max-width:34em;font-size:clamp(17px,1.35vw,24px);line-height:1.45;color:#C3C5D1}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.main{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-size:18px;font-weight:700;text-decoration:none;background:#00e7fd;color:#101014}
+.hero-link,.nx{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-size:17px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero-link:hover{text-decoration-thickness:3px}
+.un .osob{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 28px}
+.num{margin:0;font-weight:800;font-size:clamp(92px,11vw,210px);line-height:.88;letter-spacing:-.04em;color:#00e7fd}
+.ppl{flex:1 1 170px;margin:0;max-width:12em;font-weight:700;font-size:clamp(20px,1.8vw,32px);line-height:1.2}
+.osob .nx{flex-basis:100%}
 .kk-digit{display:inline-block;height:1em;margin:-.06em 0;overflow:hidden;vertical-align:top}
 .kk-strip{display:flex;flex-direction:column;will-change:transform}
 .kk-strip span{display:block;height:1em;line-height:1}
+@media (max-width:1023px){.un{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.hero h1{font-size:21vw}.p1{--w:72%}.p2{--w:88%}.p3{--w:104%}}
 
-@media (max-width: 760px){.nav-links{display:none !important}}
-@media (max-width: 1023px){
-.kk-hero{aspect-ratio:auto !important;padding:24px clamp(16px,4vw,40px) 28px !important;background:radial-gradient(circle 1400px at 0 0,#244549 0px,#00e7fd 200px,#00e7fd 640px,#401aac 1100px) !important}
-.kk-hero-row{flex-direction:column !important;align-items:stretch !important;gap:28px !important;margin-top:28px !important}
-.kk-hero-left{max-width:560px !important}
-.kk-hero-date{margin-left:0 !important;max-width:none !important;background:rgba(7,10,28,.86) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.12);border-radius:22px !important;padding:24px !important}
-.bento > *{grid-column:span 6 !important}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin-bottom:6px;padding:22px clamp(20px,2.8vw,36px) 22px var(--edge);background:#1F2027}
+.row-date{flex:0 0 100%;margin:0;font-weight:800;font-size:clamp(46px,6.4vw,104px);line-height:1;letter-spacing:-.03em}
+@media (min-width:768px){
+.row{position:relative;overflow:hidden;flex-wrap:nowrap;min-height:clamp(110px,10vw,160px);box-sizing:border-box}
+.row-date{position:relative;flex-basis:var(--l,30vw);isolation:isolate}
+.row-date::before{content:"";position:absolute;inset:-120px 0 -120px -40vw;background:#34363F;transform:var(--skew);z-index:-1}
+.row:nth-of-type(2){--l:36vw}
+.row:nth-of-type(3){--l:42vw}
+.row:nth-of-type(4){--l:48vw}
 }
-@media (min-width: 1024px) and (max-width: 1180px){.bento > *{grid-column:span 3 !important}}
 
-/* łagodne pojawianie się przy przewijaniu, tylko gdy ruch nie jest ograniczony */
-@supports (animation-timeline: view()){
-@media (prefers-reduced-motion: no-preference){
+.bento{display:flex;flex-direction:column;gap:6px}
+.bento>*{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:12px 6vw;padding:clamp(24px,2.6vw,44px) var(--edge);background:#1F2027}
+.bento>:first-child{background:#fff;color:#101014}
+.bento h3{margin:0;font-weight:800;font-size:clamp(30px,3.8vw,68px);line-height:1;letter-spacing:-.03em}
+@media (max-width:767px){.bento>*{grid-template-columns:minmax(0,1fr)}}
+
+.pics{display:flex;align-items:stretch}
+.pics img{display:block;width:39.6%;aspect-ratio:1/1;object-fit:cover;background:#1F2027;clip-path:polygon(26.5% 0,100% 0,73.5% 100%,0 100%)}
+.pics img+img{margin-left:-9.4%}
+@media (min-width:768px){.pics{width:116%;margin-left:-8%}}
+@media (max-width:767px){
+.pics{flex-direction:column;gap:12px;padding:0 16px}
+.pics img{width:100%;aspect-ratio:16/11;clip-path:polygon(18.2% 0,100% 0,81.8% 100%,0 100%)}
+.pics img+img{margin-left:0}
+}
+
+#dolacz{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:clamp(48px,6vw,80px) 0 clamp(64px,9vw,128px);overflow:hidden}
+#dolacz>div{display:flex;flex-direction:column;gap:16px;padding:clamp(32px,4vw,72px) var(--edge)}
+#dolacz>.on-cyan{background:#00e7fd;color:#101014}
+#dolacz>.tile{background:#1F2027}
+#dolacz h2{margin:0;font-weight:800;font-size:clamp(34px,4.2vw,76px);line-height:1;letter-spacing:-.035em}
+@media (min-width:1024px){
+#dolacz{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin:clamp(48px,6vw,80px) 0 clamp(64px,8vw,120px);padding:0;background:#1F2027}
+/* z-index: animowany .reveal obok tworzy własną warstwę i zasłaniałby skos */
+#dolacz>.on-cyan{position:relative;z-index:1;background:none}
+#dolacz>.on-cyan::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -30vw;background:#00e7fd;transform:var(--skew);transform-origin:100% 100%}
+#dolacz>.tile{padding-left:clamp(120px,11vw,210px)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.hero h1 span{animation:pas 900ms cubic-bezier(.16,.84,.3,1) both}
+.hero h1 .p2{animation-delay:90ms}
+.hero h1 .p3{animation-delay:180ms}
+@keyframes pas{from{transform:translateX(-102%)}}
+@supports (animation-timeline:view()){
 .reveal{animation:kk-rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
 @keyframes kk-rise{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+@media (min-width:768px){
+.row-date::before{animation:pasek linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+@keyframes pasek{from{transform:translateX(-45%) var(--skew)}}
 }
 }
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.press,.press:active{transition:none;transform:none}}
-@media (prefers-reduced-transparency: reduce){
-.kk-nav{background:#070a1c !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-.glass{background:#10152f !important}
-.kk-hero-date{background:#070a1c !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 }
-@media (prefers-contrast: more){
-.glass,.tile{background:#0b1028 !important;border-color:rgba(255,255,255,.55) !important}
-.muted{color:#dfe5ff !important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.press,.press:active{transition:none;transform:none}}
+@media (prefers-reduced-transparency:reduce){.kk-nav{background:#101014 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){
+.tile{background:#101014 !important}
+.glass{border:1px solid #858896}
+.muted{color:#fff !important}
 }
 </style>
 </head>
 <body>
-<div style="width: 100%; background: #070a1c; color: #f5f7ff;">
+<div style="width: 100%; background: #101014; color: #ffffff;">
 
-<!-- NAV: przezroczysty materiał, treść przewija się pod spodem -->
-<header class="kk-nav" style="position: sticky; top: 0; z-index: 50; background: rgba(7, 10, 28, 0.72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255, 255, 255, 0.07);">
+<!-- NAV -->
+<header class="kk-nav" style="position: sticky; top: 0; z-index: 50; background: rgba(16, 16, 20, 0.9); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); ">
 <div style="padding: 0 clamp(16px, 2.5vw, 40px); height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
 <a href="#start" aria-label="Kwadrat Kreatywny, strona główna" style="display: flex; align-items: center; min-height: 44px; flex: 0 1 auto;"><img src="assets/logo.svg" alt="Kwadrat kreatywny" style="width: clamp(172px, 16vw, 240px); height: auto; display: block;"></a>
 <div style="display: flex; align-items: center; gap: 40px;">
-<nav class="nav-links" aria-label="Główna" style="display: flex; align-items: center; gap: 36px; font-size: 17px; font-weight: 700; letter-spacing: 0.01em;">
-<a class="nav-link" href="#kalendarz" style="color: #dfe5ff; text-decoration: none; padding: 12px 0;">Kalendarz</a>
-<a class="nav-link" href="#spotkanie" style="color: #dfe5ff; text-decoration: none; padding: 12px 0;">Jak to wygląda</a>
-<a class="nav-link" href="#dolacz" style="color: #dfe5ff; text-decoration: none; padding: 12px 0;">Dla ekspertów</a>
+<nav class="nav-links" aria-label="Główna" style="display: flex; align-items: center; gap: 36px; font-size: 17px; font-weight: 700; ">
+<a class="nav-link" href="#kalendarz" style="color: #C3C5D1; text-decoration: none; padding: 12px 0;">Kalendarz</a>
+<a class="nav-link" href="#spotkanie" style="color: #C3C5D1; text-decoration: none; padding: 12px 0;">Jak to wygląda</a>
+<a class="nav-link" href="#dolacz" style="color: #C3C5D1; text-decoration: none; padding: 12px 0;">Dla ekspertów</a>
 </nav>
-<a class="press btn-cyan" href="https://luma.com/2r3rklkl" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; background: #00e7fd; color: #000000; text-decoration: none; border-radius: 12px; font-size: 17px; font-weight: 800; white-space: nowrap;">Zapisz się</a>
+<a class="press btn-cyan" href="https://luma.com/2r3rklkl" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; background: #00e7fd; color: #101014; text-decoration: none; border-radius: 999px; font-size: 17px; font-weight: 700; white-space: nowrap;">Zapisz się</a>
 </div>
 </div>
 </header>
 
-<!-- HERO: kafel z gradientem marki -->
-<div style="padding: clamp(8px, 1.1vw, 16px) clamp(8px, 1.1vw, 16px) 0;">
-<section id="start" class="kk-hero on-cyan" style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; box-sizing: border-box; padding: 4.4vw 5.6vw 4.2vw; display: flex; flex-direction: column; border-radius: clamp(20px, 2.2vw, 36px); background: radial-gradient(circle farthest-corner at 0% 0%, #244549 2%, #00e7fd 34%, #401aac 76%); color: #000000;">
-
-<div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 0; height: 0;">
-<div style="position: absolute; left: 0; top: 0; width: 16vw; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border: clamp(2px, 0.24vw, 5px) solid #000000; border-radius: 50%; box-sizing: border-box;"></div>
-<div style="position: absolute; left: 0; top: 0; width: 24vw; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border: clamp(2px, 0.24vw, 5px) solid #000000; border-radius: 50%; box-sizing: border-box;"></div>
-<div style="position: absolute; left: 0; top: 0; width: 32vw; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border: clamp(2px, 0.24vw, 5px) solid #000000; border-radius: 50%; box-sizing: border-box;"></div>
-<div style="position: absolute; left: 0; top: 0; width: 40vw; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border: clamp(2px, 0.24vw, 5px) solid #000000; border-radius: 50%; box-sizing: border-box;"></div>
-<div style="position: absolute; left: 0; top: 0; width: 48vw; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); border: clamp(2px, 0.24vw, 5px) solid #000000; border-radius: 50%; box-sizing: border-box;"></div>
-</div>
-
-<img src="assets/sygnet.svg" alt="" style="position: relative; width: clamp(44px, 5.8vw, 116px); height: auto; display: block;">
-
-<div class="kk-hero-row" style="position: relative; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 4vw; margin-top: 2vw;">
-
-<div class="kk-hero-left" style="flex: 0 1 auto; max-width: 40vw; display: flex; flex-direction: column; gap: clamp(14px, 1.5vw, 28px);">
-<p style="margin: 0; font-family: 'Jost', 'Futura', sans-serif; font-weight: 500; font-size: clamp(12px, 1.05vw, 19px); letter-spacing: 0.2em; text-transform: uppercase; color: #000000;">Kwadrat Kreatywny · Łódź</p>
-<h1 style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(42px, 6.2vw, 120px); line-height: 0.94; letter-spacing: -0.005em; text-transform: uppercase; color: #000000;">Buduj<br>startup<br>z&nbsp;ludźmi</h1>
-<p style="margin: 0; max-width: 36vw; font-family: 'Jost', 'Futura', sans-serif; font-weight: 400; font-size: clamp(17px, 1.65vw, 31px); line-height: 1.4; letter-spacing: -0.005em; color: #000000;">Pierwsza w&nbsp;Łodzi społeczność dla młodych ludzi i&nbsp;studentów, którzy chcą tworzyć startupy. Co miesiąc panel z&nbsp;praktykami, mentoring i&nbsp;ludzie, z&nbsp;którymi zbudujesz zespół.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(4px, 0.6vw, 12px);">
-<a class="press btn-dark" href="#dolacz" style="display: inline-flex; align-items: center; gap: 10px; min-height: clamp(50px, 3.8vw, 66px); padding: 0 clamp(22px, 1.9vw, 34px); background: #000000; color: #00e7fd; text-decoration: none; border-radius: 12px; font-size: clamp(16px, 1.15vw, 20px); font-weight: 800;">Dołącz do społeczności<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
-<a class="hero-link" href="#kalendarz" style="display: inline-flex; align-items: center; min-height: 44px; color: #000000; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;">Najbliższe spotkania</a>
-</div>
-</div>
-
-<div class="kk-hero-date" style="flex: 0 1 auto; margin-left: auto; max-width: 36vw; display: flex; flex-direction: column; gap: clamp(6px, 0.7vw, 14px); color: #ffffff;">
-<p style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(72px, 10.4vw, 210px); line-height: 0.88; letter-spacing: -0.035em; color: #ffffff;" id="kk-count" data-target="80">80</p>
-<p style="margin: clamp(6px, 0.8vw, 16px) 0 0; font-size: clamp(20px, 2.2vw, 42px); line-height: 1.18; letter-spacing: -0.01em; color: #ffffff;"><span style="font-family: 'Jost', sans-serif; font-weight: 500;">osób, które były już na&nbsp;naszych spotkaniach.</span></p>
-<a href="#kalendarz" style="margin-top: clamp(8px, 1vw, 20px); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: clamp(15px, 1.25vw, 23px); font-weight: 800; line-height: 1.3; color: #ffffff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;">Najbliższe spotkanie: 10.12, WSFI<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
-</div>
-
-</div>
-</section>
-</div>
-
+<section id="start" class="hero"><h1><span class="p1">Buduj</span> <span class="p2">startup</span> <span class="p3">z&nbsp;ludźmi</span></h1><div class="un"><div><p class="kick">Kwadrat Kreatywny · Łódź</p><p class="lead">Pierwsza w&nbsp;Łodzi społeczność dla młodych ludzi i&nbsp;studentów, którzy chcą tworzyć startupy. Co miesiąc panel z&nbsp;praktykami, mentoring i&nbsp;ludzie, z&nbsp;którymi zbudujesz zespół.</p><div class="cta"><a class="press main" href="#dolacz">Dołącz do społeczności<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a><a class="hero-link" href="#kalendarz">Najbliższe spotkania</a></div></div><div class="osob"><p class="num" id="kk-count" data-target="80">80</p><p class="ppl">osób, które były już na&nbsp;naszych spotkaniach.</p><a class="nx" href="#kalendarz">Najbliższe spotkanie: 10.12, WSFI<svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a></div></div></section>
 <!-- KALENDARZ -->
-<section id="kalendarz" style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 9vw, 128px) clamp(16px, 4vw, 48px) clamp(48px, 6vw, 80px); display: flex; flex-direction: column; gap: clamp(24px, 3vw, 40px);">
-<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 48px;">
-<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;">Najbliższe spotkania</h2>
+<section id="kalendarz" style="padding: clamp(64px, 9vw, 128px) 0 clamp(48px, 6vw, 80px); overflow: hidden; display: flex; flex-direction: column; gap: clamp(24px, 3vw, 40px);">
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 48px; padding: 0 var(--edge);">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance;">Najbliższe spotkania</h2>
 </div>
 
-<!-- wyróżnione wydarzenie -->
-<article class="reveal tile glass" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: clamp(24px, 3.4vw, 48px); background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(0, 231, 253, 0.42); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 40px 80px -48px rgba(0, 0, 0, 0.8);">
+<article class="reveal glass on-cyan" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: clamp(24px, 3.4vw, 48px) var(--edge); background: #00e7fd; color: #101014;">
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px;">
-<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #00e7fd;">Czwartek</p>
-<p style="margin: 0; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(64px, 7vw, 104px); line-height: 0.9; letter-spacing: -0.035em; color: #ffffff;">10.12</p>
+<p style="margin: 0; font-size: 16px; font-weight: 700;">Czwartek</p>
+<p style="margin: 0; font-weight: 800; font-size: clamp(92px, 15vw, 250px); line-height: 0.9; letter-spacing: -0.04em;">10.12</p>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -0.015em;">Jak budować zespół?</h3>
-<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b3d6;">Jak się integrować, współpracować i&nbsp;jak się rozstawać? Panel z&nbsp;Aleksandrem Surynauem (Serial Founder) i&nbsp;Mateuszem Smoczyńskim (Talent Shield), potem networking. 17:00–20:00 · <a class="venue" href="https://wsfi.pl/" target="_blank" rel="noopener">WSFI</a>, ul.&nbsp;Wróblewskiego 18, sala&nbsp;109</p>
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -0.015em;">Jak budować zespół?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55;">Jak się integrować, współpracować i&nbsp;jak się rozstawać? Panel z&nbsp;Aleksandrem Surynauem (Serial Founder) i&nbsp;Mateuszem Smoczyńskim (Talent Shield), potem networking. 17:00–20:00 · <a class="venue" href="https://wsfi.pl/" target="_blank" rel="noopener">WSFI</a>, ul.&nbsp;Wróblewskiego 18, sala&nbsp;109</p>
 </div>
-<a class="press btn-cyan" href="https://luma.com/2r3rklkl" target="_blank" rel="noopener" style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; background: #00e7fd; color: #000000; text-decoration: none; border-radius: 12px; font-size: 16px; font-weight: 800;">Zarejestruj się<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a class="press" href="https://luma.com/2r3rklkl" target="_blank" rel="noopener" style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; background: #101014; color: #00e7fd; text-decoration: none; border-radius: 999px; font-size: 16px; font-weight: 700;">Zarejestruj się<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
 </article>
 
-<!-- pozostałe terminy: lista w jednym materiale, cienkie separatory -->
-<div class="reveal glass" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; overflow: hidden;">
-
-
-
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em;">Styczeń</p>
+<div class="reveal glass" style="overflow: hidden;">
+<article class="row">
+<p class="row-date">Styczeń</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Niedługo ogłosimy</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Termin wkrótce · <a class="venue" href="https://www.eksoc.uni.lodz.pl/" target="_blank" rel="noopener">Wydział Ekonomiczno-Socjologiczny UŁ</a></p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Niedługo ogłosimy</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Termin wkrótce · <a class="venue" href="https://www.eksoc.uni.lodz.pl/" target="_blank" rel="noopener">Wydział Ekonomiczno-Socjologiczny UŁ</a></p>
 </div>
-<p class="muted" style="flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; color: #a9b3d6;">Zapisy wkrótce</p>
+<p class="muted" style="flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; color: #C3C5D1;">Zapisy wkrótce</p>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.07);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em;">Luty</p>
+<article class="row">
+<p class="row-date">Luty</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Niedługo ogłosimy</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Termin wkrótce · Fundacja Rozwoju Przedsiębiorczości im.&nbsp;prof.&nbsp;Jerzego Dietla</p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Niedługo ogłosimy</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Termin wkrótce · Fundacja Rozwoju Przedsiębiorczości im.&nbsp;prof.&nbsp;Jerzego Dietla</p>
 </div>
-<p class="muted" style="flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; color: #a9b3d6;">Zapisy wkrótce</p>
+<p class="muted" style="flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; color: #C3C5D1;">Zapisy wkrótce</p>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.07);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em;">Marzec</p>
+<article class="row">
+<p class="row-date">Marzec</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Niedługo ogłosimy</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Termin wkrótce · Invest in Łódź</p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Niedługo ogłosimy</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Termin wkrótce · Invest in Łódź</p>
 </div>
-<p class="muted" style="flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; color: #a9b3d6;">Zapisy wkrótce</p>
+<p class="muted" style="flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; color: #C3C5D1;">Zapisy wkrótce</p>
 </article>
 
 </div>
 </section>
 
 <!-- PRZESZŁE SPOTKANIA -->
-<section id="przeszle" style="max-width: 1280px; margin: 0 auto; padding: clamp(24px, 3vw, 40px) clamp(16px, 4vw, 48px) clamp(48px, 6vw, 80px); display: flex; flex-direction: column; gap: clamp(24px, 3vw, 40px);">
-<h2 class="reveal" style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;">Przeszłe spotkania</h2>
-<div class="reveal glass" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; overflow: hidden;">
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: #a9b3d6;">26.11</p>
+<section id="przeszle" style="padding: clamp(24px, 3vw, 40px) 0 clamp(48px, 6vw, 80px); overflow: hidden; display: flex; flex-direction: column; gap: clamp(24px, 3vw, 40px);">
+<h2 class="reveal" style="margin: 0; padding: 0 var(--edge); font-weight: 800; font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance;">Przeszłe spotkania</h2>
+<div class="reveal glass" style="overflow: hidden;">
+<article class="row">
+<p class="row-date">26.11</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Walidacja i budowanie w&nbsp;czasach AI</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Czwartek · <a class="venue" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener">SkyHub</a></p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Walidacja i budowanie w&nbsp;czasach AI</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Czwartek · <a class="venue" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener">SkyHub</a></p>
 </div>
 </article>
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.07);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: #a9b3d6;">29.10</p>
+<article class="row">
+<p class="row-date">29.10</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Wbij na Kwadrat: walidacja, co-founder, zespół</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Czwartek · <a class="venue" href="https://woiz.p.lodz.pl/" target="_blank" rel="noopener">Wydział Organizacji i&nbsp;Zarządzania PŁ</a></p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Wbij na Kwadrat: walidacja, co-founder, zespół</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Czwartek · <a class="venue" href="https://woiz.p.lodz.pl/" target="_blank" rel="noopener">Wydział Organizacji i&nbsp;Zarządzania PŁ</a></p>
 </div>
 </article>
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.07);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: #a9b3d6;">28.10</p>
+<article class="row">
+<p class="row-date">28.10</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Dni Rozwoju: wspólne stoisko z&nbsp;EkSoc StartUP!</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Środa · <a class="venue" href="https://www.eksoc.uni.lodz.pl/" target="_blank" rel="noopener">Wydział Ekonomiczno-Socjologiczny UŁ</a></p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Dni Rozwoju: wspólne stoisko z&nbsp;EkSoc StartUP!</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Środa · <a class="venue" href="https://www.eksoc.uni.lodz.pl/" target="_blank" rel="noopener">Wydział Ekonomiczno-Socjologiczny UŁ</a></p>
 </div>
 </article>
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 22px clamp(20px, 2.8vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.07);">
-<p style="flex: 0 0 130px; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: #a9b3d6;">9.07</p>
+<article class="row">
+<p class="row-date">9.07</p>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;">Pierwszy duży event</h3>
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6;">Czwartek · <a class="venue" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener">SkyHub</a></p>
+<h3 style="margin: 0; font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em;">Pierwszy duży event</h3>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1;">Czwartek · <a class="venue" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener">SkyHub</a></p>
 </div>
 </article>
 </div>
 </section>
 
-<!-- JAK WYGLĄDA SPOTKANIE: bento -->
-<section id="spotkanie" style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: clamp(28px, 3.4vw, 48px);">
-<h2 class="reveal" style="margin: 0; max-width: 860px; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;">Przychodzisz na panel. Wychodzisz <span style="color: #00e7fd;">z&nbsp;ludźmi.</span></h2>
+<!-- JAK WYGLĄDA SPOTKANIE -->
+<section id="spotkanie" style="padding: clamp(48px, 6vw, 80px) 0; overflow: hidden; display: flex; flex-direction: column; gap: clamp(28px, 3.4vw, 48px);">
+<h2 class="reveal" style="margin: 0; padding: 0 var(--edge); font-weight: 800; font-size: clamp(44px, 8vw, 150px); line-height: 0.94; letter-spacing: -0.03em; text-wrap: balance;">Przychodzisz na panel. Wychodzisz <span>z&nbsp;ludźmi.</span></h2>
 
-<div class="bento" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px;">
+<div class="bento">
 
-<div class="reveal tile glass" style="grid-column: span 4; position: relative; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(24px, 3vw, 40px); background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);">
-<div aria-hidden="true" style="position: absolute; top: -140px; right: -140px; width: 300px; height: 300px; border: 2px solid rgba(0, 231, 253, 0.55); border-radius: 50%;"></div>
-<div aria-hidden="true" style="position: absolute; top: -190px; right: -190px; width: 400px; height: 400px; border: 2px solid rgba(0, 231, 253, 0.32); border-radius: 50%;"></div>
-<div aria-hidden="true" style="position: absolute; top: -240px; right: -240px; width: 500px; height: 500px; border: 2px solid rgba(0, 231, 253, 0.16); border-radius: 50%;"></div>
-<p style="position: relative; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #00e7fd;">To, za co nas lubią</p>
-<h3 style="position: relative; margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.025em;">Unikatowy networking</h3>
-<p class="muted" style="position: relative; margin: 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: #a9b3d6;">Dbamy o&nbsp;to, żeby networking nigdy nie był nudny. Pomagamy nawiązać relacje, które naprawdę się przydają, i&nbsp;zachęcamy, żeby każdy robił to samo dla innych.</p>
+<div class="reveal glass">
+<p style="grid-column: 1 / -1; margin: 0; font-size: 16px; font-weight: 700; color: #4B4D59;">To, za co nas lubią</p>
+<h3>Unikatowy networking</h3>
+<p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: #4B4D59;">Dbamy o&nbsp;to, żeby networking nigdy nie był nudny. Pomagamy nawiązać relacje, które naprawdę się przydają, i&nbsp;zachęcamy, żeby każdy robił to samo dla innych.</p>
 </div>
 
-<div class="reveal tile glass" style="grid-column: span 2; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(24px, 3vw, 40px); background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00e7fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: auto;"><path d="M4 5h16v10H8l-4 4z"></path><path d="M8 9h8M8 12h5"></path></svg>
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.015em;">Panele z&nbsp;praktykami</h3>
-<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b3d6;">Scenę oddajemy ludziom z&nbsp;doświadczeniem. Zapytaj ich, o&nbsp;co tylko chcesz, i&nbsp;ucz się na doświadczeniu innych.</p>
+<div class="reveal tile glass">
+<h3>Panele z&nbsp;praktykami</h3>
+<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #C3C5D1;">Scenę oddajemy ludziom z&nbsp;doświadczeniem. Zapytaj ich, o&nbsp;co tylko chcesz, i&nbsp;ucz się na doświadczeniu innych.</p>
 </div>
 
-<div class="reveal tile glass" style="grid-column: span 3; min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(24px, 3vw, 40px); background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00e7fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: auto;"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M13.5 15.2c.9-.5 2-.8 3.5-.8 2.4 0 4.2 1.8 4.6 4.6"></path></svg>
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.015em;">Mentoringi i&nbsp;programy partnerów</h3>
-<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b3d6;">Łączymy Cię z&nbsp;przedsiębiorcami z&nbsp;naszej sieci i&nbsp;programami skierowanymi do Ciebie. Po jednym z&nbsp;eventów wyszły z&nbsp;tego dwa mentoringi.</p>
+<div class="reveal tile glass">
+<h3>Mentoringi i&nbsp;programy partnerów</h3>
+<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #C3C5D1;">Łączymy Cię z&nbsp;przedsiębiorcami z&nbsp;naszej sieci i&nbsp;programami skierowanymi do Ciebie. Po jednym z&nbsp;eventów wyszły z&nbsp;tego dwa mentoringi.</p>
 </div>
 
-<div class="reveal tile glass" style="grid-column: span 3; min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: clamp(24px, 3vw, 40px); background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00e7fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: auto;"><path d="M3 10v4h3l6 4V6L6 10z"></path><path d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"></path></svg>
-<h3 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.015em;">Sharowanie informacji</h3>
-<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #a9b3d6;">Jeśli Ty albo Twój startup możecie na czymś skorzystać, ogłaszamy to. Na Discordzie dzielimy się tym, co dzieje się dookoła: wydarzeniami, szkoleniami, konkursami, inkubatorami i&nbsp;akceleratorami.</p>
+<div class="reveal tile glass">
+<h3>Sharowanie informacji</h3>
+<p class="muted" style="margin: 0; font-size: 16px; line-height: 1.55; color: #C3C5D1;">Jeśli Ty albo Twój startup możecie na czymś skorzystać, ogłaszamy to. Na Discordzie dzielimy się tym, co dzieje się dookoła: wydarzeniami, szkoleniami, konkursami, inkubatorami i&nbsp;akceleratorami.</p>
 </div>
 
 </div>
 </section>
 
 <!-- NA ŻYWO -->
-<section style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: clamp(24px, 3.4vw, 44px);">
-<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 48px;">
-<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;">Tak to wygląda <span style="color: #00e7fd;">na żywo.</span></h2>
-<p class="muted" style="margin: 0; flex: 0 1 360px; font-size: 17px; line-height: 1.5; color: #a9b3d6;">Pierwszy duży event, 9&nbsp;lipca 2026 w&nbsp;<a class="venue" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener">SkyHubie</a>.</p>
+<section id="zywo" style="padding: clamp(48px, 6vw, 80px) 0; overflow: hidden; display: flex; flex-direction: column; gap: clamp(24px, 3.4vw, 44px);">
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 48px; padding: 0 var(--edge);">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance;">Tak to wygląda <span>na żywo.</span></h2>
+<p class="muted" style="margin: 0; flex: 0 1 360px; font-size: 17px; line-height: 1.5; color: #C3C5D1;">Pierwszy duży event, 9&nbsp;lipca 2026 w&nbsp;<a class="venue" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener">SkyHubie</a>.</p>
 </div>
-<div class="reveal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 16px); align-items: end;">
-<img src="assets/img/kuba.webp" alt="Uczestnik przygląda się panelowi dyskusyjnemu na sali pełnej słuchaczy" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 22% 50%; border-radius: 999px 999px 20px 20px; background: rgba(255, 255, 255, 0.05);">
-<img src="assets/img/dyskusja.webp" alt="Paneliści rozmawiają z publicznością" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 3 / 4.6; object-fit: cover; object-position: 60% 50%; border-radius: 999px 999px 20px 20px; background: rgba(255, 255, 255, 0.05);">
-<img src="assets/img/networking-1.webp" alt="Rozmowy przy stole podczas networkingu po panelu" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 48% 50%; border-radius: 999px 999px 20px 20px; background: rgba(255, 255, 255, 0.05);">
+<div class="reveal pics">
+<img src="assets/img/kuba.webp" alt="Uczestnik przygląda się panelowi dyskusyjnemu na sali pełnej słuchaczy" loading="lazy" decoding="async" style="object-position: 22% 50%;">
+<img src="assets/img/dyskusja.webp" alt="Paneliści rozmawiają z publicznością" loading="lazy" decoding="async" style="object-position: 60% 50%;">
+<img src="assets/img/networking-1.webp" alt="Rozmowy przy stole podczas networkingu po panelu" loading="lazy" decoding="async" style="object-position: 48% 50%;">
 </div>
-<div class="reveal" hidden style="display: flex; flex-direction: column; gap: 16px; padding-top: 4px;">
-<p class="muted" style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #a9b3d6;">Razem z</p>
+<div class="reveal" hidden style="display: flex; flex-direction: column; gap: 16px; padding: 4px var(--edge) 0;">
+<p class="muted" style="margin: 0; font-size: 16px; font-weight: 700; color: #C3C5D1;">Razem z</p>
 <ul aria-label="Partnerzy" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
 <li style="height: 88px; display: flex; align-items: center; justify-content: center; padding: 12px 16px; box-sizing: border-box;"><a class="partner" href="https://skyhub.lodzkie.pl/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;"><img src="assets/partnerzy/biale/skyhub.png" alt="SkyHub, Hub Innowacji Województwa Łódzkiego" loading="lazy" decoding="async" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;"></a></li>
 <li style="height: 88px; display: flex; align-items: center; justify-content: center; padding: 12px 16px; box-sizing: border-box;"><a class="partner" href="https://biznes.lodzkie.pl/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;"><img src="assets/partnerzy/biale/lodzkie.png" alt="Łódzkie dla Biznesu" loading="lazy" decoding="async" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;"></a></li>
@@ -273,47 +291,47 @@ a:focus-visible{outline:3px solid #00e7fd;outline-offset:3px;border-radius:6px}
 </section>
 
 <!-- DOŁĄCZ -->
-<section id="dolacz" style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 48px) clamp(64px, 9vw, 128px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px;">
-<div class="reveal on-cyan" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(28px, 4vw, 52px); background: #00e7fd; color: #000000; border-radius: 28px;">
-<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;">Dla studentów i&nbsp;founderów</p>
-<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.025em;">Robisz startup albo chcesz zacząć?</h2>
+<section id="dolacz">
+<div class="reveal on-cyan">
+<p style="margin: 0; font-size: 16px; font-weight: 700;">Dla studentów i&nbsp;founderów</p>
+<h2>Robisz startup albo chcesz zacząć?</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 460px;">Na Discordzie ogłaszamy spotkania, szukamy co-founderów i&nbsp;dzielimy się tym, co działa. Wejście nic nie kosztuje.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 12px;">
-<a class="press btn-dark" href="https://discord.gg/hVc49sue5a" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: #000000; color: #00e7fd; text-decoration: none; border-radius: 12px; font-size: 16px; font-weight: 800;">Dołącz do Discorda</a>
-<a class="press" href="https://www.linkedin.com/company/kwadrat-kreatywny" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border: 2px solid #000000; box-sizing: border-box; color: #000000; text-decoration: none; border-radius: 12px; font-size: 16px; font-weight: 700;">LinkedIn</a>
+<a class="press btn-dark" href="https://discord.gg/hVc49sue5a" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: #101014; color: #00e7fd; text-decoration: none; border-radius: 999px; font-size: 16px; font-weight: 700;">Dołącz do Discorda</a>
+<a class="press" href="https://www.linkedin.com/company/kwadrat-kreatywny" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border: 2px solid #101014; box-sizing: border-box; color: #101014; text-decoration: none; border-radius: 999px; font-size: 16px; font-weight: 700;">LinkedIn</a>
 </div>
 </div>
-<div class="reveal tile glass" style="display: flex; flex-direction: column; gap: 16px; padding: clamp(28px, 4vw, 52px); background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);">
-<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #00e7fd;">Dla ekspertów i&nbsp;firm</p>
-<h2 style="margin: 0; font-family: 'Jost', sans-serif; font-weight: 500; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.025em;">Masz doświadczenie, którym możesz się podzielić?</h2>
-<p class="muted" style="margin: 0; font-size: 17px; line-height: 1.55; color: #a9b3d6; max-width: 460px;">Szukamy ludzi od wczesnego etapu startupu, marketingu (guerilla, social media, LinkedIn, B2B) i&nbsp;zarządzania. Do panelu, stolika albo na mentoring 1:1.</p>
+<div class="reveal tile glass">
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #C3C5D1;">Dla ekspertów i&nbsp;firm</p>
+<h2>Masz doświadczenie, którym możesz się podzielić?</h2>
+<p class="muted" style="margin: 0; font-size: 17px; line-height: 1.55; color: #C3C5D1; max-width: 460px;">Szukamy ludzi od wczesnego etapu startupu, marketingu (guerilla, social media, LinkedIn, B2B) i&nbsp;zarządzania. Do panelu, stolika albo na mentoring 1:1.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 12px;">
-<a class="press btn-glass" href="mailto:kontakt@kwadratkreatywny.pl" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); box-sizing: border-box; color: #ffffff; text-decoration: none; border-radius: 12px; font-size: 16px; font-weight: 800;">Napisz do nas</a>
+<a class="press btn-glass" href="mailto:kontakt@kwadratkreatywny.pl" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: #34363F; box-sizing: border-box; color: #ffffff; text-decoration: none; border-radius: 999px; font-size: 16px; font-weight: 700;">Napisz do nas</a>
 </div>
 </div>
 </section>
 
 <!-- STOPKA -->
-<footer style="border-top: 1px solid rgba(255, 255, 255, 0.07);">
+<footer style="border-top: 1px solid #34363F;">
 <div style="max-width: 1280px; margin: 0 auto; padding: clamp(44px, 5vw, 64px) clamp(16px, 4vw, 48px) 28px; display: flex; flex-direction: column; gap: 36px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px;">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px;">
 <img src="assets/logo.svg" alt="Kwadrat kreatywny" style="width: clamp(190px, 20vw, 240px); height: auto; display: block;">
-<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #a9b3d6; max-width: 340px;">Wbij na Kwadrat i&nbsp;stwórz coś wyjątkowego.</p>
+<p class="muted" style="margin: 0; font-size: 15px; line-height: 1.5; color: #C3C5D1; max-width: 340px;">Wbij na Kwadrat i&nbsp;stwórz coś wyjątkowego.</p>
 </div>
 <div style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 2px; font-size: 15px;">
-<p class="muted" style="margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #a9b3d6;">Kontakt</p>
-<a class="foot-link" href="mailto:kontakt@kwadratkreatywny.pl" style="color: #f5f7ff; text-decoration: none; padding: 12px 0;">kontakt@kwadratkreatywny.pl</a>
+<p class="muted" style="margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #C3C5D1;">Kontakt</p>
+<a class="foot-link" href="mailto:kontakt@kwadratkreatywny.pl" style="color: #ffffff; text-decoration: none; padding: 12px 0;">kontakt@kwadratkreatywny.pl</a>
 </div>
 <div style="flex: 0 1 160px; display: flex; flex-direction: column; gap: 2px; font-size: 15px;">
-<p class="muted" style="margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #a9b3d6;">Społeczność</p>
-<a class="foot-link" href="https://discord.gg/hVc49sue5a" style="color: #f5f7ff; text-decoration: none; padding: 12px 0;">Discord</a>
-<a class="foot-link" href="https://www.linkedin.com/company/kwadrat-kreatywny" style="color: #f5f7ff; text-decoration: none; padding: 12px 0;">LinkedIn</a>
-<a class="foot-link" href="https://www.facebook.com/people/Kwadrat-Kreatywny/61579470129323/" style="color: #f5f7ff; text-decoration: none; padding: 12px 0;">Facebook</a>
+<p class="muted" style="margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #C3C5D1;">Społeczność</p>
+<a class="foot-link" href="https://discord.gg/hVc49sue5a" style="color: #ffffff; text-decoration: none; padding: 12px 0;">Discord</a>
+<a class="foot-link" href="https://www.linkedin.com/company/kwadrat-kreatywny" style="color: #ffffff; text-decoration: none; padding: 12px 0;">LinkedIn</a>
+<a class="foot-link" href="https://www.facebook.com/people/Kwadrat-Kreatywny/61579470129323/" style="color: #ffffff; text-decoration: none; padding: 12px 0;">Facebook</a>
 </div>
 </div>
-<div aria-hidden="true" style="height: 3px; border-radius: 2px; background: linear-gradient(90deg, #244549 0%, #00e7fd 50%, #401aac 100%);"></div>
-<p class="muted" style="margin: 0; font-size: 13px; color: #a9b3d6;">© 2026 Kwadrat Kreatywny · Łódź</p>
+<div aria-hidden="true" style="height: 3px; border-radius: 2px; background: linear-gradient(105deg, #00e7fd 44%, #1F2027 66%);"></div>
+<p class="muted" style="margin: 0; font-size: 13px; color: #C3C5D1;">© 2026 Kwadrat Kreatywny · Łódź</p>
 </div>
 </footer>
 
